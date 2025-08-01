@@ -35,3 +35,6 @@ config :phoenix, :plug_init_mode, :runtime
 # Enable helpful, but potentially expensive runtime checks
 config :phoenix_live_view,
   enable_expensive_runtime_checks: true
+
+# Specify the endpoint for routing requests
+config :phoenix_test, :endpoint, BoardexWeb.Endpoint
