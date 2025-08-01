@@ -1,3 +1,5 @@
 @import "tailwindcss";
+@plugin "./heroicons.js";
+
 @import "./brand.css";
 /* This file is for your main application CSS */
