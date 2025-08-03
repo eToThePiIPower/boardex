@@ -1,7 +1,7 @@
 defmodule BoardexWeb.UserAddsListsTest do
   use BoardexWeb.FeatureCase, async: true
 
-  test "user adds lists to the board", %{conn: conn} do
+  test "user can adds lists to the board", %{conn: conn} do
     conn
     |> visit("/kanban")
     |> click_link("Add another list")

@@ -1,17 +1,21 @@
 defmodule BoardexWeb.KanbanLive do
   use BoardexWeb, :live_view
 
+  alias Boardex.Kanban
+
   @impl true
   def mount(_params, _session, socket) do
-    {:ok, assign(socket, show_new_list: false)}
+    {:ok, assign(socket, lists: Kanban.list_lists(), show_new_list: false)}
   end
 
   @impl true
   def handle_event("new-list", _params, socket) do
-    {:noreply, assign(socket, show_new_list: true)}
+    form = to_form(Kanban.change_list(%Kanban.List{}))
+    {:noreply, assign(socket, show_new_list: true, form: form)}
   end
 
-  def handle_event("add-list", _params, socket) do
-    {:noreply, assign(socket, show_new_list: false)}
+  def handle_event("create-list", %{"list" => list}, socket) do
+    Kanban.create_list(list)
+    {:noreply, assign(socket, lists: Kanban.list_lists(), show_new_list: false)}
   end
 end

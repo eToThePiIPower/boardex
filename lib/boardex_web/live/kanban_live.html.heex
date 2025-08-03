@@ -3,22 +3,8 @@
   <p class="text-sm text-center text-gray-400">Peace of mind from prototype to production</p>
 </header>
 <main class="flex flex-wrap flex-col lg:flex-row gap-6">
-  <article class="flex-1 min-w-64 bg-blue-50 p-4 rounded-lg shadow">
-    <h2 class="text-xl font-semibold mb-4">To Do</h2>
-    <ul class="min-h-[200px] space-y-2"></ul>
-    <button class="mt-4 w-full bg-primary text-white py-2 px-4 rounded hover:bg-blue-500 transition duration-300">
-      Add Task
-    </button>
-  </article>
-  <article class="flex-1 min-w-64 bg-blue-50 p-4 rounded-lg shadow">
-    <h2 class="text-xl font-semibold mb-4">In Progress</h2>
-    <ul class="min-h-[200px] space-y-2"></ul>
-    <button class="mt-4 w-full bg-primary text-white py-2 px-4 rounded hover:bg-blue-500 transition duration-300">
-      Add Task
-    </button>
-  </article>
-  <article class="flex-1 min-w-64 bg-blue-50 p-4 rounded-lg shadow">
-    <h2 class="text-xl font-semibold mb-4">Done</h2>
+  <article :for={list <- @lists} class="flex-1 min-w-64 bg-blue-50 p-4 rounded-lg shadow">
+    <h2 class="text-xl font-semibold mb-4">{list.name}</h2>
     <ul class="min-h-[200px] space-y-2"></ul>
     <button class="mt-4 w-full bg-primary text-white py-2 px-4 rounded hover:bg-blue-500 transition duration-300">
       Add Task
@@ -32,22 +18,22 @@
       Add another list
     </.link>
   <% else %>
-    <form class="flex-1 min-w-64 h-min bg-blue-50 p-4 rounded-lg shadow" phx-submit="add-list">
-      <div>
-        <label for="new-list-name" class="sr-only">Enter list name</label>
-        <input
-          name="name"
-          id="new-list-name"
-          placeholder="Enter list name..."
-          class="m-2 p-2 block w-full rounded-lg bg-white border-2 border-primary sm:text-sm sm:leading-6"
-        />
-        <button
-          class="mt-4 bg-primary text-white py-2 px-4 rounded hover:bg-blue-500 transition duration-300"
-          type="submit"
-        >
-          Add list
-        </button>
-      </div>
-    </form>
+    <.simple_form
+      class="flex-1 min-w-64 h-min bg-blue-50 p-4 rounded-lg shadow"
+      for={@form}
+      phx-submit="create-list"
+    >
+      <.input
+        id="new-list-name"
+        class="m-2 p-2 block w-full rounded-lg bg-white border-2 border-primary"
+        label_class="sr-only"
+        field={@form[:name]}
+        label="Enter list name"
+        placeholder="Enter list name..."
+      />
+      <:actions>
+        <.button>Add list</.button>
+      </:actions>
+    </.simple_form>
   <% end %>
 </main>
