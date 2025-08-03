@@ -22,6 +22,22 @@ defmodule Boardex.Kanban do
   end
 
   @doc """
+  Gets a single list.
+
+  Raises `Ecto.NoResultsError` if the List does not exist.
+
+  ## Examples
+
+      iex> get_list!(123)
+      %List{}
+
+      iex> get_list!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_list!(id), do: Repo.get!(List, id)
+
+  @doc """
   Creates a list.
 
   ## Examples
@@ -37,6 +53,22 @@ defmodule Boardex.Kanban do
     %List{}
     |> List.changeset(attrs)
     |> Repo.insert()
+  end
+
+  @doc """
+  Deletes a list.
+
+  ## Examples
+
+      iex> delete_list(list)
+      {:ok, %List{}}
+
+      iex> delete_list(list)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_list(%List{} = list) do
+    Repo.delete(list)
   end
 
   @doc """

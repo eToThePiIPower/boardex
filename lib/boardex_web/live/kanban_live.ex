@@ -18,4 +18,10 @@ defmodule BoardexWeb.KanbanLive do
     Kanban.create_list(list)
     {:noreply, assign(socket, lists: Kanban.list_lists(), show_new_list: false)}
   end
+
+  def handle_event("delete-list", %{"listid" => listid}, socket) do
+    list = Kanban.get_list!(listid)
+    {:ok, %Kanban.List{id: ^listid}} = Kanban.delete_list(list)
+    {:noreply, assign(socket, lists: Kanban.list_lists())}
+  end
 end

@@ -15,6 +15,11 @@ defmodule Boardex.KanbanTest do
       assert Kanban.list_lists() == [list]
     end
 
+    test "get_list!/1 returns the list with given id" do
+      list = list_fixture()
+      assert Kanban.get_list!(list.id) == list
+    end
+
     test "create_list/1 with valid data creates a list" do
       valid_attrs = %{name: "some name", order: 42}
 
@@ -25,6 +30,13 @@ defmodule Boardex.KanbanTest do
 
     test "create_list/1 with invalid data returns error changeset" do
       assert {:error, %Ecto.Changeset{}} = Kanban.create_list(@invalid_attrs)
+    end
+
+    test "delete_list/1 deletes the list" do
+      list = list_fixture()
+      refute Boardex.Repo.get(List, list.id) === nil
+      assert {:ok, %List{}} = Kanban.delete_list(list)
+      assert_raise Ecto.NoResultsError, fn -> Kanban.get_list!(list.id) end
     end
 
     test "change_list/1 returns a list changeset" do
