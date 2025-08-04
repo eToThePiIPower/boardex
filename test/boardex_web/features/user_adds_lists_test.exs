@@ -32,7 +32,7 @@ defmodule BoardexWeb.UserAddsListsTest do
       |> fill_in("Enter list name", with: "On Hold")
       |> click_button("Cancel new list")
       |> refute_has("article h2", text: "On Hold")
-      |> refute_has("Add list")
+      |> refute_has(".btn", text: "Add list")
     end
   end
 end
