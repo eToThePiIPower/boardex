@@ -24,5 +24,15 @@ defmodule BoardexWeb.UserAddsListsTest do
       end)
       |> refute_has("article h2", text: "On Hold")
     end
+
+    test "user can cancel the new list form", %{conn: conn} do
+      conn
+      |> visit("/kanban")
+      |> click_link("Add another list")
+      |> fill_in("Enter list name", with: "On Hold")
+      |> click_button("Cancel new list")
+      |> refute_has("article h2", text: "On Hold")
+      |> refute_has("Add list")
+    end
   end
 end

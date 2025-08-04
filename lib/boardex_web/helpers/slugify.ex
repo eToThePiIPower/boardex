@@ -11,9 +11,10 @@ defmodule BoardexWeb.Slugify do
   """
   def slug(string) do
     string
+    |> String.normalize(:nfkd)
     |> String.downcase()
     |> String.trim()
     |> String.replace(~r/[\s_]/, "-")
-    |> String.replace(~r/[^a-z0-9\-]/, "")
+    |> String.replace(~r/[^a-z0-9-]/, "")
   end
 end

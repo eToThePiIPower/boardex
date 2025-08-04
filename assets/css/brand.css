@@ -78,8 +78,8 @@
   --color-accent: var(--color-green);
   --color-accent-content: var(--color-green-50);
 
-  --color-danger: var(--color-red-500);
-  --color-danger-content: var(--color-red-50);
+  --color-error: var(--color-red-500);
+  --color-error-content: var(--color-red-50);
   --color-success: var(--color-green-300);
   --color-success-content: var(--color-green-50);
   --color-warning: var(--color-yellow-200);
