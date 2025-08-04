@@ -23,10 +23,29 @@
           </.link>
         </div>
       </header>
-      <ul class="min-h-[200px] space-y-2"></ul>
-      <button class="btn btn-secondary">
-        Add Task
-      </button>
+      <ul class="min-h-[200px] space-y-2">
+        <li :for={task <- list.tasks}>
+          <span>{task.name}</span>
+        </li>
+      </ul>
+      <%= if @show_new_task == list.id do %>
+        <.simple_form for={@form} phx-submit="create-task">
+          <.input id="new-task-listid" field={@form[:list_id]} type="hidden" />
+          <.input
+            id="new-task-name"
+            field={@form[:name]}
+            label="Enter a name for this task"
+            class="m-2 p-2 block w-full rounded-lg bg-white border-2"
+            label_class="sr-only"
+            placeholder="Enter a name for this task..."
+          />
+          <.button class="btn-primary">Add task</.button>
+        </.simple_form>
+      <% else %>
+        <.link class="btn btn-secondary" phx-click="new-task" phx-value-listid={list.id}>
+          Add a task
+        </.link>
+      <% end %>
     </div>
   </article>
   <%= if !@show_new_list do %>

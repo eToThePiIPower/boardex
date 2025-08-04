@@ -18,4 +18,22 @@ defmodule Boardex.KanbanFixtures do
 
     list
   end
+
+  @doc """
+  Generate a task.
+  """
+  def task_fixture(attrs \\ %{}) do
+    list = list_fixture()
+
+    {:ok, task} =
+      attrs
+      |> Enum.into(%{
+        name: "some name",
+        order: 42,
+        list_id: list.id
+      })
+      |> Boardex.Kanban.create_task()
+
+    task
+  end
 end

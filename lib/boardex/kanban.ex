@@ -18,7 +18,11 @@ defmodule Boardex.Kanban do
 
   """
   def list_lists do
-    Repo.all(List)
+    Repo.all(from(l in List))
+  end
+
+  def list_lists(preload_tasks: true) do
+    Repo.all(from l in List, preload: [:tasks])
   end
 
   @doc """
@@ -82,5 +86,38 @@ defmodule Boardex.Kanban do
   """
   def change_list(%List{} = list, attrs \\ %{}) do
     List.changeset(list, attrs)
+  end
+
+  alias Boardex.Kanban.Task
+
+  @doc """
+  Creates a task.
+
+  ## Examples
+
+      iex> create_task(%{field: value})
+      {:ok, %Task{}}
+
+      iex> create_task(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_task(attrs \\ %{}) do
+    %Task{}
+    |> Task.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking task changes.
+
+  ## Examples
+
+      iex> change_task(task)
+      %Ecto.Changeset{data: %Task{}}
+
+  """
+  def change_task(%Task{} = task, attrs \\ %{}) do
+    Task.changeset(task, attrs)
   end
 end
