@@ -2,11 +2,11 @@
   <h1 class="text-3xl font-bold text-center">Boardex</h1>
   <p class="text-sm text-center text-gray-400">Peace of mind from prototype to production</p>
 </header>
-<main class="flex flex-wrap flex-col lg:flex-row gap-6">
+<main class="flex flex-col overflow-x-auto lg:flex-row gap-4">
   <article
     :for={list <- @lists}
     id={"list-#{slug(list.name)}"}
-    class="flex-1 card bg-blue-50 min-w-56 shadow"
+    class="flex-1 card card-sm bg-blue-50 lg:min-w-64 shadow"
   >
     <div class="card-body">
       <header class="flex">
@@ -24,7 +24,7 @@
         </div>
       </header>
       <ul class="min-h-[200px] space-y-2">
-        <li :for={task <- list.tasks}>
+        <li :for={task <- list.tasks} class="rounded bg-blue-100 p-2 shadow-sm hover:bg-blue-200">
           <span>{task.name}</span>
         </li>
       </ul>
@@ -39,15 +39,22 @@
             label_class="sr-only"
             placeholder="Enter a name for this task..."
           />
-          <.button class="btn-primary">Add task</.button>
+          <div class="mt-4 flex items-center gap-6">
+            <.button class="btn-primary">Add task</.button>
+            <.link role="button" class="btn btn-xs btn-ghost" phx-click="cancel-task">
+              <.icon name="hero-x-mark" class="w-3 h-3" />
+              <span class="sr-only">Cancel new task</span>
+            </.link>
+          </div>
         </.simple_form>
       <% else %>
-        <.link class="btn btn-secondary" phx-click="new-task" phx-value-listid={list.id}>
+        <.link class="btn btn-ghost btn-secondary" phx-click="new-task" phx-value-listid={list.id}>
           Add a task
         </.link>
       <% end %>
     </div>
   </article>
+
   <%= if !@show_new_list do %>
     <.link class="flex-1 min-w-56 btn btn-primary" phx-click="new-list">
       Add another list
@@ -66,7 +73,7 @@
         label="Enter list name"
         placeholder="Enter list name..."
       />
-      <div class="flex items-center gap-6 mt-4">
+      <div class="mt-4 flex items-center gap-6">
         <.button class="btn-primary">Add list</.button>
         <.link role="button" class="btn btn-xs btn-ghost" phx-click="cancel-list">
           <.icon name="hero-x-mark" class="w-3 h-3" />

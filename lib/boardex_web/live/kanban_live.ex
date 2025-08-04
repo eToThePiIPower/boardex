@@ -56,4 +56,8 @@ defmodule BoardexWeb.KanbanLive do
        show_new_task: nil
      )}
   end
+
+  def handle_event("cancel-task", _params, socket) do
+    {:noreply, assign(socket, show_new_task: nil)}
+  end
 end

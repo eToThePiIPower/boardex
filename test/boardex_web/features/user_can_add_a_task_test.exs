@@ -13,6 +13,19 @@ defmodule BoardexWeb.UserCanAddATaskTest do
         |> assert_has("li", text: "Do something")
       end)
     end
+
+    test "user can cancel the new task form", %{conn: conn} do
+      conn
+      |> add_list("To Do")
+      |> within("#list-to-do", fn session ->
+        session
+        |> click_link("Add a task")
+        |> fill_in("Enter a name for this task", with: "Do something")
+        |> click_button("Cancel new task")
+        |> refute_has("li", text: "Do something")
+        |> refute_has(".btn", text: "Add task")
+      end)
+    end
   end
 
   defp add_list(session, list_name) do
