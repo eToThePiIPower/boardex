@@ -14,6 +14,22 @@ defmodule BoardexWeb.UserCanAddATaskTest do
       end)
     end
 
+    test "user can delete a task", %{conn: conn} do
+      conn
+      |> add_list("To Do")
+      |> within("#list-to-do", fn session ->
+        session
+        |> click_link("Add a task")
+        |> fill_in("Enter a name for this task", with: "Do something")
+        |> click_button("Add task")
+        |> within("li", fn session ->
+          session
+          |> click_button("Delete task")
+        end)
+        |> refute_has("li", text: "Do something")
+      end)
+    end
+
     test "user can cancel the new task form", %{conn: conn} do
       conn
       |> add_list("To Do")

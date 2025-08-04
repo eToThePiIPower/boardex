@@ -57,6 +57,12 @@ defmodule BoardexWeb.KanbanLive do
      )}
   end
 
+  def handle_event("delete-task", %{"taskid" => taskid}, socket) do
+    task = Kanban.get_task!(taskid)
+    {:ok, %Kanban.Task{id: ^taskid}} = Kanban.delete_task(task)
+    {:noreply, assign(socket, lists: Kanban.list_lists(preload_tasks: true))}
+  end
+
   def handle_event("cancel-task", _params, socket) do
     {:noreply, assign(socket, show_new_task: nil)}
   end

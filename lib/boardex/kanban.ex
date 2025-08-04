@@ -91,6 +91,22 @@ defmodule Boardex.Kanban do
   alias Boardex.Kanban.Task
 
   @doc """
+  Gets a single task.
+
+  Raises `Ecto.NoResultsError` if the Task does not exist.
+
+  ## Examples
+
+      iex> get_task!(123)
+      %Task{}
+
+      iex> get_task!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_task!(id), do: Repo.get!(Task, id)
+
+  @doc """
   Creates a task.
 
   ## Examples
@@ -106,6 +122,22 @@ defmodule Boardex.Kanban do
     %Task{}
     |> Task.changeset(attrs)
     |> Repo.insert()
+  end
+
+  @doc """
+  Deletes a task.
+
+  ## Examples
+
+      iex> delete_task(task)
+      {:ok, %Task{}}
+
+      iex> delete_task(task)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_task(%Task{} = task) do
+    Repo.delete(task)
   end
 
   @doc """

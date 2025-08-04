@@ -52,6 +52,11 @@ defmodule Boardex.KanbanTest do
 
     @invalid_attrs %{name: nil, order: nil}
 
+    test "get_task!/1 returns the task with given id" do
+      task = task_fixture()
+      assert Kanban.get_task!(task.id) == task
+    end
+
     test "create_task/1 with valid data creates a task" do
       list = list_fixture()
       valid_attrs = %{name: "some name", order: 42, list_id: list.id}
@@ -63,6 +68,12 @@ defmodule Boardex.KanbanTest do
 
     test "create_task/1 with invalid data returns error changeset" do
       assert {:error, %Ecto.Changeset{}} = Kanban.create_task(@invalid_attrs)
+    end
+
+    test "delete_task/1 deletes the task" do
+      task = task_fixture()
+      assert {:ok, %Task{}} = Kanban.delete_task(task)
+      assert_raise Ecto.NoResultsError, fn -> Kanban.get_task!(task.id) end
     end
 
     test "change_task/1 returns a task changeset" do
