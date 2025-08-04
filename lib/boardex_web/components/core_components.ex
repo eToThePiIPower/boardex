@@ -202,11 +202,9 @@ defmodule BoardexWeb.CoreComponents do
   def simple_form(assigns) do
     ~H"""
     <.form :let={f} for={@for} as={@as} {@rest}>
-      <div class="mt-10 space-y-8 bg-white">
-        {render_slot(@inner_block, f)}
-        <div :for={action <- @actions} class="mt-2 flex items-center justify-between gap-6">
-          {render_slot(action, f)}
-        </div>
+      {render_slot(@inner_block, f)}
+      <div :for={action <- @actions} class="mt-2 flex items-center justify-between gap-6">
+        {render_slot(action, f)}
       </div>
     </.form>
     """
@@ -231,8 +229,8 @@ defmodule BoardexWeb.CoreComponents do
     <button
       type={@type}
       class={[
-        "phx-submit-loading:opacity-75 rounded-lg bg-zinc-900 hover:bg-zinc-700 py-2 px-3",
-        "text-sm font-semibold leading-6 text-white active:text-white/80",
+        "btn",
+        "phx-submit-loading:opacity-75 py-2 px-3",
         @class
       ]}
       {@rest}
@@ -286,6 +284,9 @@ defmodule BoardexWeb.CoreComponents do
   attr :prompt, :string, default: nil, doc: "the prompt for select inputs"
   attr :options, :list, doc: "the options to pass to Phoenix.HTML.Form.options_for_select/2"
   attr :multiple, :boolean, default: false, doc: "the multiple flag for select inputs"
+
+  attr :label_class, :string, default: ""
+  attr :class, :string, default: ""
 
   attr :rest, :global,
     include: ~w(accept autocomplete capture cols disabled form list max maxlength min minlength
@@ -370,7 +371,7 @@ defmodule BoardexWeb.CoreComponents do
   def input(assigns) do
     ~H"""
     <div>
-      <.label for={@id}>{@label}</.label>
+      <.label class={@label_class} for={@id}>{@label}</.label>
       <input
         type={@type}
         name={@name}
@@ -378,6 +379,7 @@ defmodule BoardexWeb.CoreComponents do
         value={Phoenix.HTML.Form.normalize_value(@type, @value)}
         class={[
           "mt-2 block w-full rounded-lg text-zinc-900 focus:ring-0 sm:text-sm sm:leading-6",
+          @class,
           @errors == [] && "border-zinc-300 focus:border-zinc-400",
           @errors != [] && "border-rose-400 focus:border-rose-400"
         ]}
@@ -392,11 +394,12 @@ defmodule BoardexWeb.CoreComponents do
   Renders a label.
   """
   attr :for, :string, default: nil
+  attr :class, :string, default: ""
   slot :inner_block, required: true
 
   def label(assigns) do
     ~H"""
-    <label for={@for} class="block text-sm font-semibold leading-6 text-zinc-800">
+    <label for={@for} class={[@class, "block text-sm font-semibold leading-6 text-zinc-800"]}>
       {render_slot(@inner_block)}
     </label>
     """

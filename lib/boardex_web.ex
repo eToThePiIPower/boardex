@@ -89,6 +89,8 @@ defmodule BoardexWeb do
       import Phoenix.HTML
       # Core UI components
       import BoardexWeb.CoreComponents
+      # Slugs
+      import BoardexWeb.Slugify
 
       # Shortcut for generating JS commands
       alias Phoenix.LiveView.JS
