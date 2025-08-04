@@ -1,5 +1,10 @@
 @import "tailwindcss";
 @plugin "./heroicons.js";
 
+@plugin "daisyui" {
+    themes: light --default;
+}
+
 @import "./brand.css";
+
 /* This file is for your main application CSS */
