@@ -21,12 +21,12 @@ defmodule BoardexWeb.KanbanLive do
     {:noreply, assign(socket, show_new_task: nil, show_new_list: true, form: form)}
   end
 
-  def handle_event("create-list", %{"list" => list}, socket) do
-    Kanban.create_list(list)
+  # def handle_event("create-list", %{"list" => list}, socket) do
+  #   Kanban.create_list(list)
 
-    {:noreply,
-     assign(socket, lists: Kanban.list_lists(preload_tasks: true), show_new_list: false)}
-  end
+  #   {:noreply,
+  #    assign(socket, lists: Kanban.list_lists(preload_tasks: true), show_new_list: false)}
+  # end
 
   def handle_event("delete-list", %{"listid" => listid}, socket) do
     list = Kanban.get_list!(listid)
@@ -64,5 +64,12 @@ defmodule BoardexWeb.KanbanLive do
 
   def handle_event("cancel-task", _params, socket) do
     {:noreply, assign(socket, show_new_task: nil)}
+  end
+
+  # Info
+
+  @impl true
+  def handle_info({BoardexWeb.ListFormComponent, {:added, _list}}, socket) do
+    {:noreply, assign(socket, lists: Kanban.list_lists(preload_tasks: true), show_new_list: false )}
   end
 end
