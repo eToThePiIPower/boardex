@@ -42,8 +42,7 @@ defmodule BoardexWeb.KanbanLive do
 
   @impl true
   def handle_event("new-task", %{"listid" => listid}, socket) do
-    form = to_form(Kanban.change_task(%Kanban.Task{list_id: listid}))
-    {:noreply, assign(socket, show_new_list: false, show_new_task: listid, form: form)}
+    {:noreply, assign(socket, show_new_list: false, show_new_task: listid)}
   end
 
   def handle_event("create-task", %{"task" => task}, socket) do
