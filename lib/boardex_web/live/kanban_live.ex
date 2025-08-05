@@ -45,17 +45,6 @@ defmodule BoardexWeb.KanbanLive do
     {:noreply, assign(socket, show_new_list: false, show_new_task: listid)}
   end
 
-  def handle_event("create-task", %{"task" => task}, socket) do
-    Kanban.create_task(task)
-
-    {:noreply,
-     assign(socket,
-       lists: Kanban.list_lists(preload_tasks: true),
-       show_new_list: false,
-       show_new_task: nil
-     )}
-  end
-
   def handle_event("delete-task", %{"taskid" => taskid}, socket) do
     task = Kanban.get_task!(taskid)
     {:ok, %Kanban.Task{id: ^taskid}} = Kanban.delete_task(task)
@@ -71,5 +60,9 @@ defmodule BoardexWeb.KanbanLive do
   @impl true
   def handle_info({BoardexWeb.ListFormComponent, {:added, _list}}, socket) do
     {:noreply, assign(socket, lists: Kanban.list_lists(preload_tasks: true), show_new_list: false )}
+  end
+
+  def handle_info({BoardexWeb.TaskFormComponent, {:task_added, _task}}, socket) do
+    {:noreply, assign(socket, lists: Kanban.list_lists(preload_tasks: true), show_new_task: false )}
   end
 end
